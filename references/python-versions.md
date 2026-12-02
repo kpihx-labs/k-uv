@@ -10,7 +10,6 @@ has, as of 2026-10-03.
 | Property | Value |
 |----------|-------|
 | **Binary** | `~/.local/bin/uv` |
-| **Version** | `uv 0.10.3` |
 | **Cache** | `~/.cache/uv/` |
 | **Python downloads** | `~/.local/share/uv/python/` |
 | **Tools** | `~/.local/share/uv/tools/` |

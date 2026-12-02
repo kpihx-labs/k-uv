@@ -3,17 +3,17 @@
 ## Source of Truth: pyproject.toml + uv.lock
 - Every persistent Python environment is governed by its `pyproject.toml` and its locked state `uv.lock`.
 - Never rely on one-off commands, ad-hoc flags or manual directory tampering to construct an environment.
-- Always use open, tolerant requirements (`>=` when a lower bound is required, unversioned otherwise). Never freeze exact versions (`==`) unless strictly mandated by a course constraint.
+- Bare package names only: `uv add <pkg>`, no version constraints of any kind (`>=`, `==`, `~=`, upper bounds). Legacy `>=` floors already present stay until a genuine conflict forces healing (see `SKILL.md` → pyproject sovereignty).
 - Never pin Python versions via `.python-version` or strict `requires-python` unless explicitly requested. Keep `requires-python = ">=3.12"` to avoid redundant interpreter installations.
 
 ## Version Convergence & Non-Duplication Doctrine
 - When dependencies across distinct projects specify open bounds (`>=`), running `uv lock --upgrade` aligns their resolved versions in `uv.lock`.
 - Result of our systematic alignment:
-  - `numpy`: converged to a **single version `2.5.3`** across all non-academic projects (`lab`, `sciencurious`, `k-com`, `nobg`, `openvino`, `O/engine`, `OSTRAL`, `inkterop`).
-  - `transformers`: converged to a **single version `5.17.0`** across all AI projects.
-  - `scipy`: converged to a **single version `1.18.1`**.
-  - `pandas`: converged to a **single version `3.0.6`**.
-  - `accelerate`: converged to a **single version `1.15.0`**.
+  - `numpy`: converged to a **single version** across all non-academic projects (`lab`, `sciencurious`, `k-com`, `nobg`, `openvino`, `O/engine`, `OSTRAL`, `inkterop`).
+  - `transformers`: converged to a **single version** across all AI projects.
+  - `scipy`: converged to a **single version**.
+  - `pandas`: converged to a **single version**.
+  - `accelerate`: converged to a **single version**.
 - This enables uv to share identical physical files across every project on the workstation via hardlinks, eliminating duplicate wheel storage in `~/.cache/uv/archive-v0/`.
 
 ## Hardware Selection (Architecture Model from lab/nobg)

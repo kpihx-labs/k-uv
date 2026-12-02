@@ -60,8 +60,8 @@ metadata:
 - Makefiles call the global binary directly (`ruff check .`, `pyright --pythonpath .venv/bin/python .`); the `--pythonpath` flag points global pyright at the project venv (it cannot auto-detect it).
 - Project `[tool.ruff]` / `[tool.pyright]` **config stays in the repo** (config is not installation; global tools read it from CWD).
 - `pytest`, `pytest-asyncio`, `coverage` stay per-project: the test runner must import project code with the project interpreter.
-- Platform CLIs mirror the same split: `kaggle` 2.2.4 as a global uv tool (terminal ops, registered in `k-clis`), its Python library `kagglehub` as a project dependency added with a bare quoted `uv add "kagglehub[extras]"` (zero constraints; live in `Explore/lab` and `Explore/sciencurious`).
-- Floor rule that forces convergence: `uv lock` is minimal-change, so an old locked version survives any compatible floor. To unify, **raise the floor above the old version** (e.g. `ipykernel>=7.4.0` converged 6 projects + tool to one 7.4.0), or use targeted `uv lock --upgrade-package <name>`. Never `==`. **Superseded 2026-10-01 for NEW deps: introduce no floor at all, bare `uv add` only (pyproject sovereignty above); floor-raising stays valid only when healing pre-existing legacy floors.**
+- Platform CLIs mirror the same split: `kaggle` as a global uv tool (terminal ops, registered in `k-clis`), its Python library `kagglehub` as a project dependency added with a bare quoted `uv add "kagglehub[extras]"` (zero constraints; live in `Explore/lab` and `Explore/sciencurious`).
+- Floor rule that forces convergence: `uv lock` is minimal-change, so an old locked version survives any compatible floor. To unify, **raise the floor above the old version** (e.g. raising an `ipykernel` floor converged 6 projects + the tool to one version), or use targeted `uv lock --upgrade-package <name>`. Never `==`. **Superseded 2026-10-01 for NEW deps: introduce no floor at all, bare `uv add` only (pyproject sovereignty above); floor-raising stays valid only when healing pre-existing legacy floors.**
 - No version bounds of any kind (2026-10-01): no minor upper bounds (`rich>=14,<15`, `websockets>=15,<16` removed 2026-09-29) and no major-wide guards either (`pydantic<3`, `typer<1` allowance WITHDRAWN: any bound is a constraint). Bare `uv add` only, see pyproject sovereignty above.
 - Fleet `requires-python` floor is `>=3.12` (a wider floor like `>=3.8` forces universal resolution and forked multi-version locks, proven on k-vpn). No `.python-version` pins.
 - Editable uv tools (`k-vpn`, `inkterop`, `k-nobg`, `k-com`, `k-openvino`) must be **reinstalled after their source lock changes**, otherwise the tool env keeps the old copies alive in cache.
@@ -81,7 +81,7 @@ the validated `python-docx` and `typesafe-sdk` invocations, and why `--system` /
 
 ## UV Version, Configuration & Python Versions
 
-Binary `~/.local/bin/uv` · version `uv 0.10.3` · cache `~/.cache/uv/` · managed
+Binary `~/.local/bin/uv` · cache `~/.cache/uv/` · managed
 interpreters `~/.local/share/uv/python/` · tools `~/.local/share/uv/tools/` · no
 config file (`~/.config/uv/uv.toml` does not exist, pure defaults).
 
@@ -98,36 +98,36 @@ All tools are installed via `uv tool install`. Each lives in `~/.local/share/uv/
 
 ### Code Intelligence (LOOM)
 
-| Tool | Version | Binaries | Purpose |
-|------|---------|----------|---------|
-| `loom-tool` | v0.7.1 | `loom` (CLI only — `loom-mcp` binary exists but NOT used, no MCP since 2026-08-24) | Persistent code graph index — cross-session code search |
+| Tool | Binaries | Purpose |
+|------|----------|---------|
+| `loom-tool` | `loom` (CLI only — `loom-mcp` binary exists but NOT used, no MCP since 2026-08-24) | Persistent code graph index — cross-session code search |
 
 ### Linting & Type Checking
 
-| Tool | Version | Binaries | Purpose |
-|------|---------|----------|---------|
-| `ruff` | v0.16.0 | `ruff` | Fast Python linter + formatter (replaces flake8 + isort + black) |
-| `pyright` | v1.1.411 | `pyright`, `pyright-langserver`, `pyright-python`, `pyright-python-langserver` | Python static type checker |
+| Tool | Binaries | Purpose |
+|------|----------|---------|
+| `ruff` | `ruff` | Fast Python linter + formatter (replaces flake8 + isort + black) |
+| `pyright` | `pyright`, `pyright-langserver`, `pyright-python`, `pyright-python-langserver` | Python static type checker |
 
 ### MCP Servers (stdio)
 
-| Tool | Version | Binaries | Purpose |
-|------|---------|----------|---------|
-| `hermes-agent` | v0.15.2 | `hermes`, `hermes-acp`, `hermes-agent` | Persistent memory daemon, cron-driven |
-| `k-vpn` | v1.0.0 | `k-vpn` | VPN MCP server — KpihX-owned |
-| `ts-proxy` | v1.1.0 | `ts-proxy` | Tailscale API + HITL proxy |
+| Tool | Binaries | Purpose |
+|------|----------|---------|
+| `hermes-agent` | `hermes`, `hermes-acp`, `hermes-agent` | Persistent memory daemon, cron-driven |
+| `k-vpn` | `k-vpn` | VPN MCP server — KpihX-owned |
+| `ts-proxy` | `ts-proxy` | Tailscale API + HITL proxy |
 
 > **Purged tools** (`desk-mcp`, `k-mail-mcp`, `mail-mcp`, `mistral-vibe`, `tick-mcp`): see `references/purged.md` (kept for the record, never deleted).
 
 ### Language & Dev Tools
 
-| Tool | Version | Binaries | Purpose |
-|------|---------|----------|---------|
-| `basedpyright` | v1.39.9 | `basedpyright`, `basedpyright-langserver` | Python type checker (fork of pyright) |
-| `gnome-extensions-cli` | v0.11.0 | `gext`, `gnome-extensions-cli` | GNOME extensions manager CLI |
-| `inkterop` | v0.1.0 | `inkterop` | Editable GitHub/GitLab fork at `~/Labs/KpihX-Labs/Proxies/inkterop/core`; Saber `.sba`/`.sbn2` to PDF/SVG; the Saber-correct flags are `--fidelity exact --normalize native` (workflow documented in skill `k-ink`). Upstream core declares Hatchling, which `uv` invoked in its isolated build. |
-| `jupyterlab` | v4.6.4 | `jupyter`, `jupyter-lab`, `jupyter-nbconvert`, `jupyter-dejavu`, `jupytext`, `jupytext-config`, `jupyter-labextension`, `jupyter-labhub`, `jupyter-migrate`, `jupyter-troubleshoot` | Single centralized Jupyter stack: lab 4.6.4 + nbconvert 7.17.1 + jupytext 1.19.5, merged 2026-09-29 from the former `nbconvert` and `jupytext` tools (both uninstalled). |
-| `litellm` | v1.82.1 | `litellm`, `litellm-proxy` | Unified LLM proxy (100+ providers) |
+| Tool | Binaries | Purpose |
+|------|----------|---------|
+| `basedpyright` | `basedpyright`, `basedpyright-langserver` | Python type checker (fork of pyright) |
+| `gnome-extensions-cli` | `gext`, `gnome-extensions-cli` | GNOME extensions manager CLI |
+| `inkterop` | `inkterop` | Editable GitHub/GitLab fork at `~/Labs/KpihX-Labs/Proxies/inkterop/core`; Saber `.sba`/`.sbn2` to PDF/SVG; the Saber-correct flags are `--fidelity exact --normalize native` (workflow documented in skill `k-ink`). Upstream core declares Hatchling, which `uv` invoked in its isolated build. |
+| `jupyterlab` | `jupyter`, `jupyter-lab`, `jupyter-nbconvert`, `jupyter-dejavu`, `jupytext`, `jupytext-config`, `jupyter-labextension`, `jupyter-labhub`, `jupyter-migrate`, `jupyter-troubleshoot` | Single centralized Jupyter stack (lab + nbconvert + jupytext), merged 2026-09-29 from the former `nbconvert` and `jupytext` tools (both uninstalled). |
+| `litellm` | `litellm`, `litellm-proxy` | Unified LLM proxy (100+ providers) |
 
 > **Jupyter centralization (KπX, 2026-09-29): one tool, one Jupyter, never a copy in a venv.**
 > Install line (uv exposes only the target package's binaries, hence `--with-executables-from`):
@@ -139,20 +139,20 @@ All tools are installed via `uv tool install`. Each lives in `~/.local/share/uv/
 
 ### Media & AI
 
-| Tool | Version | Binaries | Purpose |
-|------|---------|----------|---------|
-| `asciinema` | v2.4.0 | `asciinema` | Terminal session recorder (text-based `.cast`) |
-| `ollama-ipex` | v0.2.2 | `ipex`, `ollama-ipex` | Ollama Intel Arc GPU extension |
-| `tg` (deprecated) | v0.2.0 | `tg` | **Replaced by `tg-proxy`** — see `k-tg` skill. Deprecated, project directory removed. |
-| `yt-dlp` | v2026.7.4 | `yt-dlp` | YouTube/video downloader |
+| Tool | Binaries | Purpose |
+|------|----------|---------|
+| `asciinema` | `asciinema` | Terminal session recorder (text-based `.cast`) |
+| `ollama-ipex` | `ipex`, `ollama-ipex` | Ollama Intel Arc GPU extension |
+| `tg` (deprecated) | `tg` | **Replaced by `tg-proxy`** — see `k-tg` skill. Deprecated, project directory removed. |
+| `yt-dlp` | `yt-dlp` | YouTube/video downloader |
 
 > **EOL, do not install:** `intel-extension-for-pytorch` (IPEX) is archived since March 2026 with no further releases. Intel moved XPU support into native PyTorch (`torch` from the `pytorch-xpu` index, `torch.xpu.is_available()`). Any pyproject still pinning IPEX must drop the dep; the copy-paste template in `k-ai` is already purged.
 
 ### Data & Databases
 
-| Tool | Version | Binaries | Purpose |
-|------|---------|----------|---------|
-| `sqlite-utils` | v4.2.1 | `sqlite-utils` | SQLite power CLI: inspect, query (JSON/CSV output), transform, insert. Companion to the apt `sqlite3` binary (see `k-clis`). |
+| Tool | Binaries | Purpose |
+|------|----------|---------|
+| `sqlite-utils` | `sqlite-utils` | SQLite power CLI: inspect, query (JSON/CSV output), transform, insert. Companion to the apt `sqlite3` binary (see `k-clis`). |
 
 `sqlite-utils` 4.x takes the subcommand BEFORE the path (`sqlite-utils tables my.db`).
 The old order (`sqlite-utils my.db tables`) is parsed as SQL and fails with
@@ -177,7 +177,7 @@ read-only only: `tables`, `schema`, `query "SELECT ..."`, `rows`. Never write.
 | Venv | Path | Python | Contents |
 |------|------|--------|----------|
 | **nvim** | `~/.local/share/nvim/uv-nvim/.venv` | 3.12.12 | 28 packages: pynvim, jupyter-client, cairosvg, pyzmq, etc. |
-| **antigravity** | `~/.local/share/uv/antigravity-env` | 3.12.12 | 43 packages: google-antigravity, google-genai 2.14.0, google-auth, mcp, etc. |
+| **antigravity** | `~/.local/share/uv/antigravity-env` | 3.12.12 | 43 packages: google-antigravity, google-genai, google-auth, mcp, etc. |
 
 ### k-meta scripts venv
 
@@ -187,13 +187,11 @@ read-only only: `tables`, `schema`, `query "SELECT ..."`, `rows`. Never write.
 
 ## Migration History
 
-> **Full operation log with detailed tables:** `k-ubuntu/references/log.md`
-
-This skill is the **inventory** — what exists now. For the record of **what was removed, when, and why** (pip purges, tool migrations, apt removals), see the Ubuntu workstation's operation log at `k-ubuntu/references/log.md`.
+This skill is the **inventory** — what exists now.
 
 Key migrations:
-- **2026-07-24** — Global pip purge: manim, rich, google-antigravity/genai/auth, pynvim (apt), yt-dlp (→ uv tool). See `k-ubuntu/references/log.md` for full table.
-- **2026-05-31** — UV tool purge: 7 unused tools removed (grip, huggingface-hub, etc.) in k-optim pass. See `k-context/references/log.md`.
+- **2026-07-24** — Global pip purge: manim, rich, google-antigravity/genai/auth, pynvim (apt), yt-dlp (→ uv tool).
+- **2026-05-31** — UV tool purge: 7 unused tools removed (grip, huggingface-hub, etc.) in k-optim pass.
 
 ---
 
