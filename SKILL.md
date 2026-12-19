@@ -263,4 +263,4 @@ Python packages inside the KpihX-Labs workspace are published using `uv publish`
 
 ---
 
-
+**Correction 2026-12-14 (append-only)** — `inkterop` a été déplacé hors de `Proxies/` vers `$HOME/Labs/KpihX-Labs/inkterop/core` (branche `kpihx-ubuntu`). L'ancienne référence `~/Labs/KpihX-Labs/Proxies/inkterop/core` ci-dessus est caduque. Tool uv réinstallé : `uv tool install --force -e $HOME/Labs/KpihX-Labs/inkterop/core` (`direct_url`, `.pth` et `uv-receipt.toml` vérifiés). Le dossier `Proxies/` ne contient plus que les vrais proxies `do`/`admin`.
