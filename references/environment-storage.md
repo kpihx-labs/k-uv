@@ -10,6 +10,7 @@
 - When dependencies across distinct projects specify open bounds (`>=`), running `uv lock --upgrade` aligns their resolved versions in `uv.lock`.
 - Result of our systematic alignment:
   - `numpy`: converged to a **single version** across all non-academic projects (`lab`, `sciencurious`, `k-com`, `nobg`, `openvino`, `O/engine`, `OSTRAL`, `inkterop`).
+  - Historical note (2026-12-29): `O/engine` and `OSTRAL` in the list above refer to the retired `~/Labs/KpihX-Labs/O/` tree, whose research, POCs and prototype were unified into the public `~/Labs/Explore/π/` repo; the row `O/engine` has been removed from `SKILL.md`'s live project-venv inventory.
   - `transformers`: converged to a **single version** across all AI projects.
   - `scipy`: converged to a **single version**.
   - `pandas`: converged to a **single version**.

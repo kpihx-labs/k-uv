@@ -167,7 +167,6 @@ read-only only: `tables`, `schema`, `query "SELECT ..."`, `rows`. Never write.
 
 | Project | Path | Status |
 |---------|------|--------|
-| `O/engine` | `~/Labs/KpihX-Labs/O/engine/.venv` | Empty (no pip packages) |
 | `Fluid/ts_proxy` | `~/Labs/KpihX-Labs/Fluid/ts_proxy/.venv` | Empty |
 | `colab` | `~/Labs/KpihX-Labs/colab/.venv` | Has deps via `uv sync` |
 | `test` | `~/Labs/KpihX-Labs/test/.venv` | Empty |
