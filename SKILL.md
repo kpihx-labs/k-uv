@@ -42,7 +42,7 @@ metadata:
 - **🔴 pyproject sovereignty (GRAVÉ, 2026-10-01):** `pyproject.toml` is created by `uv init --package` (or `uv init --package <name>`), NEVER hand-written, NEVER copied from a template (`k-project/assets/pyproject.toml` deleted 2026-10-01). Its `[project] dependencies` section is NEVER edited by hand: declare packages ONLY with bare `uv add <pkg>` (zsh globs: quote extras, e.g. `uv add "kagglehub[extra]"`).
 - **Never add any version constraint, ever (GRAVÉ, 2026-10-01):** no `uv add "pkg>=1.2"`, no `pkg==1.2`, no `~=`, no upper bound. Bare name only: uv resolves, uv locks, uv manages the version. Legacy `>=` floors already present stay untouched until a genuine conflict forces a change; conflict/test fixes, metadata and that forced floor healing are the ONLY allowed manual pyproject edits. Converge drift with `uv lock --upgrade-package <name>`, never by adding constraints.
 - Never pin Python versions: no `.python-version`, never manually tighten `requires-python`; leave the value `uv init` generated (fleet default `>=3.12`) to prevent unnecessary interpreter duplicates.
-- Structure AI/PyTorch projects following `~/Labs/Explore/lab/pyproject.toml` and `~/Labs/KpihX-Labs/AI/nobg/pyproject.toml`:
+- Structure AI/PyTorch projects following `~/Labs/<lab>/pyproject.toml` and `~/Labs/<workspace>/ai/pyproject.toml`:
   - Split hardware profiles into mutually exclusive extras (`cpu`, `xpu`, `cuda`) via `[project.optional-dependencies]`.
   - Declare PyTorch wheel repositories with `[[tool.uv.index]]` (marking `pytorch-cpu` and `pytorch-cuda` as `explicit = true`, while keeping `pytorch-xpu` implicit for transitive Intel dependencies).
   - Bind accelerator wheels per extra under `[tool.uv.sources]`.
@@ -125,7 +125,7 @@ All tools are installed via `uv tool install`. Each lives in `~/.local/share/uv/
 |------|----------|---------|
 | `basedpyright` | `basedpyright`, `basedpyright-langserver` | Python type checker (fork of pyright) |
 | `gnome-extensions-cli` | `gext`, `gnome-extensions-cli` | GNOME extensions manager CLI |
-| `inkterop` | `inkterop` | Editable GitHub/GitLab fork at `~/Labs/KpihX-Labs/Proxies/inkterop/core`; Saber `.sba`/`.sbn2` to PDF/SVG; the Saber-correct flags are `--fidelity exact --normalize native` (workflow documented in skill `k-ink`). Upstream core declares Hatchling, which `uv` invoked in its isolated build. |
+| `inkterop` | `inkterop` | Editable GitHub/GitLab fork at `~/Labs/<workspace>/Proxies/inkterop/core`; Saber `.sba`/`.sbn2` to PDF/SVG; the Saber-correct flags are `--fidelity exact --normalize native` (workflow documented in skill `k-ink`). Upstream core declares Hatchling, which `uv` invoked in its isolated build. |
 | `jupyterlab` | `jupyter`, `jupyter-lab`, `jupyter-nbconvert`, `jupyter-dejavu`, `jupytext`, `jupytext-config`, `jupyter-labextension`, `jupyter-labhub`, `jupyter-migrate`, `jupyter-troubleshoot` | Single centralized Jupyter stack (lab + nbconvert + jupytext), merged 2026-09-29 from the former `nbconvert` and `jupytext` tools (both uninstalled). |
 | `litellm` | `litellm`, `litellm-proxy` | Unified LLM proxy (100+ providers) |
 
@@ -167,9 +167,9 @@ read-only only: `tables`, `schema`, `query "SELECT ..."`, `rows`. Never write.
 
 | Project | Path | Status |
 |---------|------|--------|
-| `Fluid/ts_proxy` | `~/Labs/KpihX-Labs/Fluid/ts_proxy/.venv` | Empty |
-| `colab` | `~/Labs/KpihX-Labs/colab/.venv` | Has deps via `uv sync` |
-| `test` | `~/Labs/KpihX-Labs/test/.venv` | Empty |
+| `Fluid/ts_proxy` | `~/Labs/<workspace>/Fluid/ts_proxy/.venv` | Empty |
+| `colab` | `~/Labs/<workspace>/colab/.venv` | Has deps via `uv sync` |
+| `test` | `~/Labs/<workspace>/test/.venv` | Empty |
 
 ### Dedicated venvs
 
@@ -180,7 +180,7 @@ read-only only: `tables`, `schema`, `query "SELECT ..."`, `rows`. Never write.
 
 ### k-meta scripts venv
 
-`~/Labs/KpihX-Labs/.agents/skills/k-meta/scripts/.venv` — Python 3.12.12 via uv.
+`~/Labs/<workspace>/.agents/skills/k-meta/scripts/.venv` — Python 3.12.12 via uv.
 
 ---
 
@@ -235,12 +235,12 @@ uv tool list --show-paths       # Verify all tools
 which <tool> && <tool> --version  # Check a specific tool
 uv python list --only-installed  # Verify Pythons
 # Check project venvs:
-for d in ~/Labs/KpihX-Labs/*/; do [ -f "$d/.venv/bin/python" ] && echo "$d"; done
+for d in ~/Labs/<workspace>/*/; do [ -f "$d/.venv/bin/python" ] && echo "$d"; done
 ```
 
 ### Package Publication (PyPI)
 
-Python packages inside the KpihX-Labs workspace are published using `uv publish`.
+Python packages inside the local workspace are published using `uv publish`.
 
 *   **If a Makefile exists:** Run the publication command inside a secure subshell using the `with-env` helper:
     ```bash
@@ -262,4 +262,4 @@ Python packages inside the KpihX-Labs workspace are published using `uv publish`
 
 ---
 
-**Correction 2026-12-14 (append-only)** — `inkterop` a été déplacé hors de `Proxies/` vers `$HOME/Labs/KpihX-Labs/inkterop/core` (branche `kpihx-ubuntu`). L'ancienne référence `~/Labs/KpihX-Labs/Proxies/inkterop/core` ci-dessus est caduque. Tool uv réinstallé : `uv tool install --force -e $HOME/Labs/KpihX-Labs/inkterop/core` (`direct_url`, `.pth` et `uv-receipt.toml` vérifiés). Le dossier `Proxies/` ne contient plus que les vrais proxies `do`/`admin`.
+**Correction 2026-12-14 (append-only)** — `inkterop` a été déplacé hors de `Proxies/` vers `$HOME/Labs/<workspace>/inkterop/core` (branche `<host>`). L'ancienne référence `~/Labs/<workspace>/Proxies/inkterop/core` ci-dessus est caduque. Tool uv réinstallé : `uv tool install --force -e $HOME/Labs/<workspace>/inkterop/core` (`direct_url`, `.pth` et `uv-receipt.toml` vérifiés). Le dossier `Proxies/` ne contient plus que les vrais proxies `do`/`admin`.
